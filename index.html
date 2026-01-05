@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Klub lineární algebry</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        function toggleText() {
+            const text = document.getElementById("tajny-text");
+            text.style.display = text.style.display === "none" ? "block" : "none";
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1 onclick="toggleText()">Klub lineární algebry</h1>
+
+        <p>
+            Klub se zaměřuje na pokročilé teoretické koncepty lineární algebry,
+            zejména studium kvadratických forem, jejich diagonalizace a vlastností
+            v ortogonálních vektorových prostorech.
+        </p>
+
+        <p>
+            Členství vyžaduje schopnost abstraktního myšlení, diskrétnost a ochotu
+            pracovat s pojmy, které se běžně neobjevují v běžné konverzaci.
+        </p>
+
+        <p id="tajny-text" class="hidden">
+            Ve skutečnosti se scházíme večer, pijeme kávu a předstíráme,
+            že rozumíme maticím.
+        </p>
+
+        <a href="prihlaska.html">Přejít na přihlášku</a>
+    </div>
+</body>

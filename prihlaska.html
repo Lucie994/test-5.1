@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Přihláška do klubu</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        function checkEmails() {
+            const e1 = document.getElementById("email").value;
+            const e2 = document.getElementById("email2").value;
+            const warning = document.getElementById("warning");
+
+            warning.style.display = (e1 && e2 && e1 !== e2) ? "block" : "none";
+        }
+
+        function showRange(val) {
+            document.getElementById("rangeValue").textContent = val;
+        }
+    </script>
+    
+</head>
+<body>
+    <form action="https://formsubmit.co/lucie.posavadova@seznam.cz" method="POST" enctype="multipart/form-data"></form>
+    <div class="container form">
+        <h1>Přihláška</h1>
+
+        <form>
+            <label>Přezdívka*:
+                <input type="text" required>
+            </label>
+
+            <label>Počet ukončených semestrů:
+                <input type="number">
+            </label>
+
+            <label>Číslo oblíbených dveří:
+                <input type="text" pattern="[A-Z]{2}[0-9]{3}">
+            </label>
+
+            <label>Oblíbený typ matice:
+                <select>
+                    <option>symetrická</option>
+                    <option>diagonální</option>
+                    <option>náhodná</option>
+                </select>
+            </label>
+
+            <label>Vztah ke kvadratickým formám:
+                <input type="range" min="0" max="100" oninput="showRange(this.value)">
+                <span id="rangeValue">50</span>
+            </label>
+
+            <label>Dokážu rozlišit:
+                <select multiple>
+                    <option>pozitivně definitní</option>
+                    <option>semidefinitní</option>
+                    <option>indefinitní</option>
+                    <option>záleží na náladě</option>
+                </select>
+            </label>
+
+            <label>Obrázek testu:
+                <input type="file" accept="image/*">
+            </label>
+
+            <label>Email*:
+                <input type="email" id="email" required oninput="checkEmails()">
+            </label>
+
+            <label>Email pro kontrolu*:
+                <input type="email" id="email2" required oninput="checkEmails()">
+            </label>
+
+            <p id="warning" class="warning">Emaily se neshodují!</p>
+
+            <div class="buttons">
+                <button type="submit">Odeslat přihlášku</button>
+                <button type="reset">Reset</button>
+            </div>
+        </form>
+
+        <a href="index.html">Zpět na informace</a>
+    </div>
+</body>
+</html>
